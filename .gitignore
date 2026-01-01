@@ -1,0 +1,34 @@
+# --- Prowler & Security Evidence ---
+# Omit raw JSON/CSV reports as they may contain sensitive cluster data
+prowler-reports/*.json
+prowler-reports/*.csv
+prowler-reports/*.html
+# Keep the folder, but ignore the content
+prowler-reports/**/*
+
+# --- Python Environment ---
+# Ignore virtual environments and compiled bytecode
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- MkDocs Build Output ---
+# Ignore the generated static site (only track the source Markdown)
+site/
+.cache/
+
+# --- Kubernetes & Local Tools ---
+# Ignore local kubeconfig copies and terraform state
+.kube/
+*.tfstate*
+.terraform/
+.env
+.secrets
+
+# --- OS Irrelevant Data ---
+# System noise from Windows/macOS
+Thumbs.db
+desktop.ini
+.DS_Store

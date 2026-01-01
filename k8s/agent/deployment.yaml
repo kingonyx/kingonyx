@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: security-agent
+  namespace: security-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: security-agent
+  template:
+    metadata:
+      labels:
+        app: security-agent
+    spec:
+      serviceAccountName: iso-compliance-agent
+      containers:
+      - name: agent
+        image: a4ndagoat/iso-compliance-agent:v1
+        imagePullPolicy: Always
+        env:
+        - name: GITHUB_REPO_URL
+          value: "https://github.com/kingonyx/iso-27001-stack.git"
+        - name: GITHUB_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: github-secrets
+              key: token

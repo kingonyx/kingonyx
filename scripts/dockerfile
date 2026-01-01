@@ -1,0 +1,25 @@
+# Use a lightweight Python base
+FROM python:3.11-slim
+
+# Install system dependencies: git for pushing docs, curl for kubectl
+RUN apt-get update && apt-get install -y \
+    git \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install kubectl
+RUN curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl" \
+    && chmod +x kubectl \
+    && mv kubectl /usr/local/bin/
+
+# Set working directory
+WORKDIR /app
+
+# Copy the agent script into the container
+COPY iso_mapper_agent.py .
+
+# Ensure the script is executable
+RUN chmod +x iso_mapper_agent.py
+
+# Run the agent
+CMD ["python", "iso_mapper_agent.py"]

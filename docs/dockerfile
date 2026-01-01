@@ -1,0 +1,9 @@
+# Stage 1: Build the documentation
+FROM squidfunk/mkdocs-material as build
+COPY . /docs
+RUN mkdocs build
+
+# Stage 2: Serve with Nginx
+FROM nginx:alpine
+COPY --from=build /docs/site /usr/share/nginx/html
+EXPOSE 80

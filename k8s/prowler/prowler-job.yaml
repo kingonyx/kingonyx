@@ -1,0 +1,32 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: prowler
+  namespace: prowler-ns
+spec:
+  template:
+    spec:
+      # Add this section to fix the "Name Resolution" error
+      dnsPolicy: "None"
+      dnsConfig:
+        nameservers:
+          - 8.8.8.8
+          - 1.1.1.1
+      containers:
+      - name: prowler
+        image: python:3.12-slim
+        env:
+        - name: AZURE_CLIENT_ID
+          value: "0d1d884a-c5be-4bc6-85a1-0b11ffd42d14"
+        - name: AZURE_CLIENT_SECRET
+          valueFrom: { secretKeyRef: { name: azure-credentials, key: AZURE_CLIENT_SECRET } }
+        - name: AZURE_TENANT_ID
+          value: "8e8a3c2d-288b-4575-a9c5-33207498e159"
+        command: ["/bin/sh", "-c"]
+        args:
+        - |
+          pip install prowler==4.5.1 && \
+          prowler azure --sp-env-auth \
+          --subscription-ids "cdc282cf-800a-493c-9d13-089c20499723" \
+          -M json-ocsf
+      restartPolicy: Never

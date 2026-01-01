@@ -1,0 +1,48 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: mkdocs-docs
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mkdocs-material
+  namespace: mkdocs-docs
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: mkdocs-site
+  template:
+    metadata:
+      labels:
+        app: mkdocs-site
+    spec:
+      containers:
+      - name: documentation
+        # Replace this with your actual image path
+        image: your-docker-registry/mkdocs-site:latest
+        ports:
+        - containerPort: 80
+        resources:
+          limits:
+            cpu: "200m"
+            memory: "256Mi"
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mkdocs-service
+  namespace: mkdocs-docs
+spec:
+  type: ClusterIP  # Change to LoadBalancer if using Docker Desktop/Cloud and need external access
+  selector:
+    app: mkdocs-site
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80

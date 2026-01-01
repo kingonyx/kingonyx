@@ -1,0 +1,53 @@
+site_name: ISO 27001 ISMS Lab
+site_description: Automated Compliance & Penetration Testing Evidence Portal
+site_author: Adrian St. John
+
+theme:
+  name: material
+  language: en
+  favicon: assets/favicon.ico
+  logo: material/shield-lock  # Security-themed icon
+  palette:
+    # Dark Mode (Default)
+    - scheme: slate
+      primary: blue grey
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    # Light Mode
+    - scheme: default
+      primary: blue grey
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  features:
+    - navigation.tabs        # Horizontal top navigation
+    - navigation.sections    # Group sidebar items
+    - navigation.expand      # Start with sidebar expanded
+    - content.code.copy      # Add copy button to code blocks
+    - search.suggest         # Improved search experience
+
+nav:
+  - Home: index.md
+  - Governance:
+      - ISMS Policy: governance/policy.md
+      - Roles & Responsibilities: governance/roles.md
+  - Risk Management:
+      - Methodology: risk/methodology.md
+      - Risk Register: risk/register.md
+  - Compliance:
+      - Statement of Applicability: compliance/soa.md
+      - Automated Findings:
+          - Overview: compliance/findings/index.md
+          # AI Agent will populate more here dynamically
+
+markdown_extensions:
+  - admonition               # For !!! info/warning boxes
+  - pymdownx.details         # Expandable sections
+  - pymdownx.superfences     # Better code blocks
+  - pymdownx.tabbed:         # Tabbed content for ISO mapping
+      alternate_style: true
+  - attr_list                # For styling tables
+  - tables                   # Standard Markdown tables

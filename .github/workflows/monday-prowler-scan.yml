@@ -1,0 +1,44 @@
+name: "Monday ISO 27001 Prowler Scan"
+
+on:
+  schedule:
+    # Runs at 08:00 AM UTC every Monday
+    - cron: '0 8 * * 1'
+  workflow_dispatch: # Allows you to run it manually for testing
+
+permissions:
+  contents: write
+
+jobs:
+  azure-prowler-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout KingOnyx Repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Prowler
+        run: pip install prowler==4.5.1
+
+      - name: Run Prowler Azure Scan
+        env:
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+        run: |
+          prowler azure --sp-env-auth \
+          --subscription-ids "cdc282cf-800a-493c-9d13-089c20499723" \
+          -M json-ocsf \
+          --output-directory compliance-reports/
+
+      - name: Commit and Push Report
+        run: |
+          git config --global user.name "KingOnyx-Security-Agent"
+          git config --global user.email "security@kingonyx.com"
+          git add compliance-reports/*.json
+          git commit -m "Automated ISO 27001 Scan - $(date +'%Y-%m-%d')"
+          git push
